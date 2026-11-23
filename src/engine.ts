@@ -1,17 +1,17 @@
 import { Worker } from 'node:worker_threads';
 import type { SttConfig } from './config.ts';
 import { MODELS } from './models.ts';
+import type { SttOutcome, SttService } from '@arklight/nimbi-kernel';
 import { SttError } from './types.ts';
 import type { WorkerReply, WorkerRequest } from './worker.ts';
 
 /** emotion and event describe how the voice sounded (only SenseVoice gives them, 2026-11-19). */
-export type SttOutcome = { text: string; ms: number; emotion?: string; event?: string };
 
 /**
  * Speech recognition for conversation. Runs the fast stage (while speaking) and the accurate stage
  * (after speaking) in a worker thread, so the main thread never stops while the models compute.
  */
-export class SttEngine {
+export class SttEngine implements SttService {
   private nextId = 1;
   private readonly waiting = new Map<number, { resolve: (o: SttOutcome) => void; reject: (e: Error) => void }>();
   private fastBusy = false;

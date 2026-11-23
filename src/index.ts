@@ -7,3 +7,4 @@ export * from './wav.ts';
 export { OpenAiTranscribeProvider } from './openaiTranscribe.ts';
 export { SherpaProvider } from './sherpa.ts';
 export * from './engine.ts';
+export * from './module.ts';

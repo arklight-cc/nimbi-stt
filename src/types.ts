@@ -26,7 +26,9 @@ export interface SttStreamSession {
   finish(): string;
 }
 
-export type SttErrorKind = 'unavailable' | 'auth' | 'rate_limited' | 'config' | 'bad_response';
+import type { SttErrorKind } from '@arklight/nimbi-kernel';
+
+export type { SttErrorKind, SttOutcome } from '@arklight/nimbi-kernel';
 export class SttError extends Error {
   constructor(
     readonly kind: SttErrorKind,
