@@ -49,10 +49,10 @@ export class OpenAiTranscribeProvider implements SttProvider {
     if (!res.ok) {
       const detail = (await res.text().catch(() => '')).slice(0, 300);
       const s = res.status;
-      if (s === 401 || s === 403) throw this.err('auth', `authentication failed (${s}). ${detail}`);
+      if (s === 401) throw this.err('auth', `authentication failed (401). ${detail}`);
       if (s === 429) throw this.err('rate_limited', `rate limited. ${detail}`);
       if (s >= 500) throw this.err('unavailable', `endpoint error (${s}). ${detail}`);
-      throw this.err('bad_response', `request rejected (${s}). ${detail}`);
+      throw this.err('bad_response', `errored (${s}). ${detail}`);
     }
     const body: any = await res.json().catch(() => null);
     if (typeof body?.text !== 'string') throw this.err('bad_response', 'the response has no transcription');
