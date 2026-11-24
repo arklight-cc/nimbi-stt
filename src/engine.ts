@@ -4,6 +4,7 @@ import { MODELS } from './models.ts';
 import type { SttOutcome, SttService } from '@arklight/nimbi-kernel';
 import { SttError } from './types.ts';
 import type { WorkerReply, WorkerRequest } from './worker.ts';
+import { tsxExecArgv } from '@arklight/nimbi-kernel';
 
 /** emotion and event describe how the voice sounded (only SenseVoice gives them, 2026-11-19). */
 
@@ -46,7 +47,7 @@ export class SttEngine implements SttService {
       return { name, cfg: pc };
     };
     const workerData = { fast: pick('fast'), accurate: pick('accurate') };
-    const worker = new Worker(new URL('./worker.ts', import.meta.url), { workerData, execArgv: ['--import', 'tsx'] });
+    const worker = new Worker(new URL('./worker.ts', import.meta.url), { workerData, execArgv: tsxExecArgv() });
     return new Promise((resolve, reject) => {
       const fail = (e: unknown) => {
         void worker.terminate();
