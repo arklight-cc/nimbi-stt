@@ -10,7 +10,6 @@ export class SttModule implements NimbiModule {
   readonly id = 'stt';
   readonly configSection = 'stt';
   readonly provides = ['stt'];
-  readonly needs = [];
   private engine: SttEngine | null = null;
 
   async start(ctx: ModuleContext): Promise<void> {
