@@ -1,7 +1,7 @@
 /**
  * Downloads speech recognition models.
  *   pnpm stt:models                      list the models and which are installed
- *   pnpm stt:models reazonspeech-k2-v2   install the named ones into data/models/ (several allowed)
+ *   pnpm stt:models reazonspeech-k2-v2   install the named ones into the shared models folder (several allowed)
  *   pnpm stt:models all                  install all of them (about 5 GB)
  */
 import { createWriteStream, existsSync, mkdirSync, renameSync, statSync } from 'node:fs';

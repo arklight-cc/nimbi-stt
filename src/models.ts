@@ -1,4 +1,5 @@
 import { join } from 'node:path';
+import { modelsDir } from '@arklight/nimbi-kernel';
 
 /**
  * Speech recognition models that run on this PC.
@@ -145,5 +146,5 @@ export const MODELS: Record<string, ModelSpec> = {
   ),
 };
 
-/** Where a model is kept. Default: data/models/<name>. */
-export const modelDir = (name: string, root = join('data', 'models')) => join(root, name);
+/** Where a model is kept: the shared models folder (modelsDir: the nimbi home's models/ under nimbi run), so one fetched for any character is used by all. */
+export const modelDir = (name: string, root = modelsDir()) => join(root, name);
